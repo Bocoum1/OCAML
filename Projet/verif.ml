@@ -117,7 +117,7 @@ let verif_decl_fun env fdecl =
   (* Construction d'un environnement où  chaque (x,t) sera ajouté à env.var_env pour verifier le corps de fdecl*)
   let new_env ={
     var_env = param_list @ env.var_env;  (*On etend l'environnement pour y ajouter les parametres de la fonction (x,y,...) afin qu'ils soient reconnus quand on va les verifier*)
-    fun_env = env.fun_env  (**)
+    fun_env = env.fun_env
   } in
   verif_expr new_env fdecl.corps ret_type (*On vérifie que le corps de la fonction a bien le type ret_type attendu, en utilisant l’environnement enrichi.*)
 
@@ -146,4 +146,3 @@ let verif_decl_fun env fdecl =
          verif_decl_fun env_with_all_funs fdecl
       )
       prog
-  
